@@ -45,3 +45,19 @@ flowchart LR
     E --> F[".SRT / .JSON / .TXT"]
     B --> G["Audio Converter"]
     G --> H[".WAV / .M4A / .OGG"]
+
+
+
+    📲 Installation
+Go to the Releases page.
+Download the latest .apk file.
+Tap the downloaded APK on your Android phone (Android 8.0+) and allow installation from unknown sources if prompted.
+🛠️ Tech Stack & Build
+UI: Kotlin + Jetpack Compose (Material 3)
+Speech Recognition: com.alphacephei:vosk-android
+Audio Engine: Native Android AudioRecord, MediaExtractor, MediaCodec, MediaMuxer
+Cloud CI: Builds automatically via GitHub Actions (build.yml)
+To build locally, open the project in Android Studio (JDK 17, compileSdk 35, minSdk 26) and run ./gradlew assembleDebug.
+🙏 Credits & Third-Party Licenses
+Vosk Speech Recognition Toolkit — Licensed under the Apache License 2.0.
+AndroidX & Jetpack Compose — Licensed under the Apache License 2.0.
