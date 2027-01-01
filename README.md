@@ -1,56 +1,47 @@
-# VoiceCraft ASR & Audio
+<div align="center">
 
-An offline-capable Android app built with **Kotlin** and **Jetpack Compose** for on-device speech-to-text transcription, live microphone transcription with word-level timestamps, and audio format conversion.
+# 🎙️ VoiceCraft ASR & Audio
 
----
+**Offline On-Device Speech-to-Text, Live Transcription & Audio Converter for Android**
 
-## Features
+![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Vosk ASR](https://img.shields.io/badge/ASR-Vosk%20Offline-orange?style=for-the-badge)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-### 1. Audio File Transcription & Multi-Format Export
-* Pick any device audio file (`MP3`, `WAV`, `M4A`, `AAC`, `OGG`, `FLAC`, etc.)—automatically decoded and resampled to 16 kHz mono PCM on-device.
-* Select from multiple languages (**English, Spanish, French, German, Hindi, Portuguese, Russian, Chinese**).
-* Tiny (~31–45 MB) **Vosk** ASR models are downloaded once on demand and cached locally for 100% offline transcription afterward.
-* Export transcripts in four formats:
-  * **SRT (Phrases)** — `.srt` subtitle cues grouped naturally by pauses/phrase length
-  * **SRT (Word-Level)** — `.srt` with one cue per word
-  * **Word Timestamps** — `.txt` with `[start --> end]` timestamps and confidence scores
-  * **JSON** — `.json` containing full text, language code, word count, and word-level `{ word, start, end, confidence }` objects
+[Download Latest APK](../../releases) • [Report Bug](../../issues) • [Request Feature](../../issues)
 
-### 2. Live Recording & Real-Time Transcription
-* Stream microphone input directly into Vosk for live partial and confirmed text updates as you speak.
-* Automatically saves the recorded audio as a `.wav` file.
-* Download both the recorded `.wav` audio and the transcript (`.srt`, `.txt`, `.json`) right after stopping.
-
-### 3. On-Device Audio Converter
-* Convert `MP3`, `WAV`, `M4A`, `OGG`, `FLAC`, and other Android-supported audio files directly on your phone using native `MediaExtractor`, `MediaCodec`, and `MediaMuxer`:
-  * **WAV** (Lossless 16-bit PCM)
-  * **M4A** (AAC-LC)
-  * **OGG** (Opus, Android 10 / API 29+)
+</div>
 
 ---
 
-## Tech Stack
+## ✨ Overview
 
-* **Language & UI:** Kotlin, Jetpack Compose, Material 3
-* **ASR Engine:** [Vosk Android](https://alphacephei.com/vosk/) (`com.alphacephei:vosk-android`)
-* **Audio Processing:** Android `AudioRecord`, `MediaExtractor`, `MediaCodec`, `MediaMuxer`
-* **Async & State:** Kotlin Coroutines, `StateFlow`, Android `ViewModel`
-* **CI/CD:** GitHub Actions (`assembleDebug` APK artifact build)
+**VoiceCraft** brings private, on-device speech recognition and audio conversion to Android—no cloud API keys, no subscriptions, and 100% offline transcription once a tiny language model (~31–45 MB) is cached.
+
+> **📸 App Demo:** *(Tip: Record a short screen video on your Android phone and drag-and-drop it here while editing `README.md` on GitHub to embed a live preview!)*
 
 ---
 
-## Project Structure
+## 🚀 Key Features
 
-```text
-app/src/main/java/com/example/voicecraft/
-├── MainActivity.kt                  # App entry point
-├── asr/
-│   ├── VoskModelManager.kt          # Language catalog, model download & local caching
-│   └── TranscriptionEngine.kt       # Offline PCM & live mic Vosk transcription
-├── audio/
-│   └── AudioProcessor.kt            # Audio decoding, resampling, WAV/M4A/OGG encoding
-├── model/
-│   └── TranscriptModels.kt          # Data models & SRT/JSON/Word-Timestamp formatters
-└── ui/
-    ├── MainViewModel.kt             # App state & coroutine orchestration
-    └── AppScreens.kt                # Jetpack Compose 3-tab UI
+| Module | What It Does | Supported Formats |
+| :--- | :--- | :--- |
+| 📄 **File Transcription** | Upload any audio file, select language, transcribe offline with word timestamps | **In:** MP3, WAV, M4A, AAC, OGG, FLAC<br>**Out:** `.srt` (Phrases & Word-Level), `.txt`, `.json` |
+| 🎤 **Live Recording** | Real-time microphone transcription showing partial + confirmed words live | **Out:** `.wav` audio + `.srt` / `.txt` / `.json` |
+| 🔄 **Audio Converter** | Fast hardware-accelerated decoding & encoding directly on-device | **Out:** WAV (PCM), M4A (AAC), OGG (Opus, Android 10+) |
+
+---
+
+## 🧠 How It Works
+
+```mermaid
+flowchart LR
+    A["Audio File / Mic"] --> B["MediaCodec / AudioRecord"]
+    B --> C["16 kHz Mono PCM"]
+    C --> D["Vosk On-Device ASR"]
+    D --> E["Word-Level Timestamps"]
+    E --> F[".SRT / .JSON / .TXT"]
+    B --> G["Audio Converter"]
+    G --> H[".WAV / .M4A / .OGG"]
